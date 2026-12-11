@@ -2,8 +2,6 @@
 # -*- coding: utf-8 -*-
 """
 Spring Mass Damper Example Simulation
-
-@author: nathanosikowicz
 """
 # import python libraries for math/plotting
 import numpy as np
