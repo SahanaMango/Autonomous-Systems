@@ -1,27 +1,23 @@
-# Autonomous Systems Foundations: Estimation & Control Simulations
+# Autonomous Systems Foundations
 
-Python simulations exploring the mathematical foundations of autonomous systems—specifically curve fitting for sensor data, open-loop physical dynamics, and closed-loop feedback control. Written and tested in the **Spyder IDE**.
+Python scripts I wrote in Spyder covering investigated basics of estimation, dynamics, and control for autonomous systems. 
 
-## How This Connects to Autonomous Systems
+## What's in here
 
-Autonomous vehicles and robots rely on a continuous loop of estimating their environment, predicting physical motion, and applying corrective control:
+* **linear_least_squares.py**: Regression!! Fits a quadratic curve to a few data points using the normal equation. Aka: how robots take sensor data (which may include some inaccuracies) & interpret it as a specific mathematical function whose path can now be predicted.
+* **spring_mass_damper_open_loop.py**: Simulates a basic spring-mass-damper system over 40 seconds using state-space matrices and Euler integration. Shows how a physical system moves on its own without any controller.
+* **spring_mass_damper_closed_loop.py** — Adds a PD controller ($K_p$ and $K_d$ gains) to the spring-mass-damper system to actively control its position and velocity.
 
-* **Linear Least Squares (`linear_least_squares.py`):** Models how autonomous systems take noisy, discrete data points (like LiDAR or GPS readings) and fit a smooth mathematical curve ($f(x) = \beta x^2$) to estimate paths or boundaries.
-* **Open-Loop Spring-Mass-Damper (`spring_mass_damper_open_loop.py`):** Simulates how a physical system behaves on its own over time using a state-space matrix ($\dot{x} = Ax$) and step-by-step numerical integration—similar to how a vehicle predicts its trajectory without active steering or braking.
-* **Closed-Loop Spring-Mass-Damper (`spring_mass_damper_closed_loop.py`):** Introduces a Proportional-Derivative (PD) controller ($K_p, K_d$) to actively stabilize the system, mirroring how drones and self-driving cars use feedback loops to stay on target.
+## Notes from playing w/ different parameters
 
-## Observations & Experiments
+* *Time step (dt):* If dt is set too high, we are assuming that the rates of change stay constant for longer than they actually do, causing the curve to become oddly jagged. Keeping it at `0.001` seems to work best.
+* *Spring stiffness (k):* Setting k to a negative number makes the spring push the mass away instead of pulling it back, which makes the system unstable. (From AP Physics 1 & https://www.sciencedirect.com/topics/computer-science/spring-constant, we need the spring constant to be positive so Hooke's law, F = -kx, will exert a force in the opposite direction to displacement.)
+* *Gains (Kp, Kd):* Modifying the controller gains changes how the closed-loop matrix behaves—you can either stabilize the system or accidentally make it diverge if the gains cancel out the damping/stiffness. (Reference for further questions: https://maplesystems.com/pid-proportional-integral-derivative-gains/?srsltid=AY6E9604NXS-X497-8pnHMhs-b2FhTGMS2K_SSETnZg4OzTn0yASDRkp)
 
-While testing and tweaking the parameters in Spyder, these scripts demonstrate a few key behaviors:
+## How to run
 
-* **Numerical Integration Step Size (`dt`):** Using a small time step (`dt = 0.001`) produces smooth state curves over 40 seconds, whereas making `dt` too large causes the Euler approximation to lose accuracy and oscillate wildly.
-* **Physical Stiffness & Damping (`k`, `c`):** A negative spring constant ($k < 0$) reverses the restoring force, pushing the mass away from equilibrium rather than pulling it back.
-* **Controller Gain Tuning (`Kp`, `Kd`):** Feedback gains directly modify the effective stiffness and damping of the closed-loop system matrix ($A_{cl}$), determining whether the system settles smoothly or becomes unstable.
+I wrote and ran these in Spyder using numpy and matplotlib.
 
-## Running the Code in Spyder
-
-1. **Dependencies:** Ensure `numpy` and `matplotlib` are installed in your Python environment (included by default in Anaconda/Spyder).
-2. **Execution:** Open any of the `.py` files in **Spyder** and press `F5` (or click **Run**).
-3. **Viewing Plots:** Plots will render directly in Spyder's **Plots** pane (or as interactive pop-up windows depending on your graphics backend settings).
-
-*If running from a standard terminal instead of Spyder, add `plt.show()` at the bottom of each script to display the figures.*
+1. Open any of the scripts in Spyder.
+2. Hit F5 (or the Run button) to execute.
+3. The graphs will show up in Spyder's "Plots" pane. *(Note: if you run these outside of Spyder in a normal terminal, you'll probably need to add `plt.show()` at the end of the file to see the graphs!)*
