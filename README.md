@@ -1,8 +1,9 @@
 # Autonomous Systems Foundations
 
 Python scripts I wrote in Spyder covering investigated basics of estimation, dynamics, and control for autonomous systems. 
+The triple goals of this project were to: (1) understand closed-loop principles & how PID algorithms work by constructing & visualizing one of their prominent applications, (2) reinforce calculus + physics knowledge from classes, and (3) practice modeling via Spyder & interpreting graphical outputs. 
 
-## What's in here
+## What's contained in this repo...
 
 * **linear_least_squares.py**: Regression!! Fits a quadratic curve to a few data points using the normal equation. Aka: how robots take sensor data (which may include some inaccuracies) & interpret it as a specific mathematical function whose path can now be predicted.
 * **spring_mass_damper_open_loop.py**: Simulates a basic spring-mass-damper system over 40 seconds using state-space matrices and Euler integration. Shows how a physical system moves on its own without any controller.
