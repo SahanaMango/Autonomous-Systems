@@ -2,8 +2,6 @@
 # -*- coding: utf-8 -*-
 """
 Linear Least Squares
-
-@author: nathanosikowicz
 """
 # import python libraries for math/plotting
 import numpy as np
