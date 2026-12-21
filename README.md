@@ -13,7 +13,7 @@ The triple goals of this project were to: (1) understand closed-loop principles 
 
 * *Time step (dt):* If dt is set too high, we are assuming that the rates of change stay constant for longer than they actually do, causing the curve to become oddly jagged. Keeping it at `0.001` seems to work best.
 * *Spring stiffness (k):* Setting k to a negative number makes the spring push the mass away instead of pulling it back, which makes the system unstable. (From AP Physics 1 & [Science Direct Spring Constant Guide](https://www.sciencedirect.com/topics/computer-science/spring-constant), we need the spring constant to be positive so Hooke's law, F = -kx, will exert a force in the opposite direction to displacement.)
-* *Gains (Kp, Kd):* Modifying the controller gains changes how the closed-loop matrix behaves—you can either stabilize the system or accidentally make it diverge if the gains cancel out the damping/stiffness. (Reference for further questions: [Maple Systems PID Guide](https://maplesystems.com/pid-proportional-integral-derivative-gains/))
+* *Gains (Kp, Kd):* Modifying the controller gains changes the stability/divergence of the system if the gains cancel out the damping and stiffness of the spirng. (Reference for further questions: [Maple Systems PID Guide](https://maplesystems.com/pid-proportional-integral-derivative-gains/))
 
 ## How to run
 
