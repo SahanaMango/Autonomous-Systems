@@ -1,53 +1,27 @@
-# Foundations of Autonomous Systems: Estimation, Dynamics & Control
+# Autonomous Systems Foundations: Estimation & Control Simulations
 
-A collection of Python simulations demonstrating the core mathematical building blocks of autonomous vehicles and robotics: sensor curve-fitting, physical state-space modeling, and closed-loop feedback control.
+Python simulations exploring the mathematical foundations of autonomous systems—specifically curve fitting for sensor data, open-loop physical dynamics, and closed-loop feedback control. Written and tested in the **Spyder IDE**.
 
-## Why These Models Matter in Autonomy
+## How This Connects to Autonomous Systems
 
-Every autonomous system (drones, self-driving cars, robotic arms) relies on a continuous loop of **Perception → Prediction → Control**. Each script in this repository isolates one stage of that pipeline:
+Autonomous vehicles and robots rely on a continuous loop of estimating their environment, predicting physical motion, and applying corrective control:
 
-| Script | Core Concept | Role in Autonomous Systems |
-| :--- | :--- | :--- |
-| `linear_least_squares.py` | **Parameter Estimation** | **Perception & Localization:** Fits smooth trajectories or lane boundaries ($f(x) = \beta x^2$) to noisy, discrete sensor measurements (e.g., LiDAR or GPS) using the normal equation. |
-| `spring_mass_damper_open_loop.py` | **State-Space Dynamics** | **Physics & Prediction:** Models how a physical body reacts to forces over time ($\dot{x} = Ax$) using Euler numerical integration to predict future states without active intervention. |
-| `spring_mass_damper_closed_loop.py` | **PD Feedback Control** | **Actuation & Stability:** Applies Proportional-Derivative gains ($K_p, K_d$) to actively stabilize an inherently unstable system and reject disturbances. |
+* **Linear Least Squares (`linear_least_squares.py`):** Models how autonomous systems take noisy, discrete data points (like LiDAR or GPS readings) and fit a smooth mathematical curve ($f(x) = \beta x^2$) to estimate paths or boundaries.
+* **Open-Loop Spring-Mass-Damper (`spring_mass_damper_open_loop.py`):** Simulates how a physical system behaves on its own over time using a state-space matrix ($\dot{x} = Ax$) and step-by-step numerical integration—similar to how a vehicle predicts its trajectory without active steering or braking.
+* **Closed-Loop Spring-Mass-Damper (`spring_mass_damper_closed_loop.py`):** Introduces a Proportional-Derivative (PD) controller ($K_p, K_d$) to actively stabilize the system, mirroring how drones and self-driving cars use feedback loops to stay on target.
 
-## Repository Structure & Experiments
+## Observations & Experiments
 
-### 1. Linear Least Squares (`linear_least_squares.py`)
-* **Method:** Solves $\beta = (X^T X)^{-1} X^T y$ using NumPy matrix operations.
-* **Output:** Plots raw discrete data points against the estimated polynomial fit.
+While testing and tweaking the parameters in Spyder, these scripts demonstrate a few key behaviors:
 
-### 2. Open-Loop Spring-Mass-Damper (`spring_mass_damper_open_loop.py`)
-* **Method:** Simulates a 2nd-order mechanical system over 40 seconds ($dt = 0.001\text{ s}$) via forward Euler integration.
-* **Key Takeaway:** Demonstrates how negative stiffness ($k < 0$) leads to open-loop instability and how large time steps ($dt$) introduce numerical integration error.
+* **Numerical Integration Step Size (`dt`):** Using a small time step (`dt = 0.001`) produces smooth state curves over 40 seconds, whereas making `dt` too large causes the Euler approximation to lose accuracy and oscillate wildly.
+* **Physical Stiffness & Damping (`k`, `c`):** A negative spring constant ($k < 0$) reverses the restoring force, pushing the mass away from equilibrium rather than pulling it back.
+* **Controller Gain Tuning (`Kp`, `Kd`):** Feedback gains directly modify the effective stiffness and damping of the closed-loop system matrix ($A_{cl}$), determining whether the system settles smoothly or becomes unstable.
 
-### 3. Closed-Loop PD Control (`spring_mass_damper_closed_loop.py`)
-* **Method:** Modifies the open-loop system matrix into a closed-loop matrix ($A_{cl}$) using feedback gains $K_p$ and $K_d$.
-* **Key Takeaway:** Shows how controller gains directly alter effective stiffness and damping, illustrating the boundary between system stabilization and gain-induced instability.
+## Running the Code in Spyder
 
-## Getting Started
+1. **Dependencies:** Ensure `numpy` and `matplotlib` are installed in your Python environment (included by default in Anaconda/Spyder).
+2. **Execution:** Open any of the `.py` files in **Spyder** and press `F5` (or click **Run**).
+3. **Viewing Plots:** Plots will render directly in Spyder's **Plots** pane (or as interactive pop-up windows depending on your graphics backend settings).
 
-### Prerequisites
-* Python 3.8+
-* `numpy`
-* `matplotlib`
-
-### Installation & Execution
-```bash
-# Clone the repository
-git clone https://github.com
-cd autonomous-systems-foundations
-
-# Install dependencies
-pip install numpy matplotlib
-
-# Run any simulation
-python3 spring_mass_damper_closed_loop.py
-```
-
-## Academic References & Further Study
-The concepts implemented here align with standard undergraduate and graduate curricula in Control Theory and Autonomous Robotics:
-* **Underactuated Robotics (MIT 6.832)** – Covers state-space dynamics, numerical integration, and stabilizing unstable mechanical systems.
-* **Feedback Systems (Åström & Murray)** – Covers open-loop vs. closed-loop modeling, state-space representation, and PD/PID tuning.
-* **Probabilistic Robotics (Thrun, Burgard, & Fox)** – Covers least-squares estimation as the mathematical foundation for Kalman Filters and localization.
+*If running from a standard terminal instead of Spyder, add `plt.show()` at the bottom of each script to display the figures.*
