@@ -6,14 +6,14 @@ The triple goals of this project were to: (1) understand closed-loop principles 
 ## What's contained in this repo...
 
 * **linear_least_squares.py**: Regression!! Fits a quadratic curve to a few data points using the normal equation. Aka: how robots take sensor data (which may include some inaccuracies) & interpret it as a specific mathematical function whose path can now be predicted.
-* **spring_mass_damper_open_loop.py**: Simulates a basic spring-mass-damper system over 40 seconds using state-space matrices and Euler integration. Shows how a physical system moves on its own without any controller.
-* **spring_mass_damper_closed_loop.py** — Adds a PD controller ($K_p$ and $K_d$ gains) to the spring-mass-damper system to actively control its position and velocity.
+* **spring_mass_damper_open_loop.py**: Simulates a basic spring-mass-damper system over 40 seconds using state-space matrices and Euler integration, to reflect how a physical system will move on its own without a  controller.
+* **spring_mass_damper_closed_loop.py**: Addition of a PD controller (it uses $K_p$ and $K_d$ gains) to the spring-mass-damper system allows active control of its position and velocity.
 
 ## Notes from playing w/ different parameters
 
 * *Time step (dt):* If dt is set too high, we are assuming that the rates of change stay constant for longer than they actually do, causing the curve to become oddly jagged. Keeping it at `0.001` seems to work best.
-* *Spring stiffness (k):* Setting k to a negative number makes the spring push the mass away instead of pulling it back, which makes the system unstable. (From AP Physics 1 & https://www.sciencedirect.com/topics/computer-science/spring-constant, we need the spring constant to be positive so Hooke's law, F = -kx, will exert a force in the opposite direction to displacement.)
-* *Gains (Kp, Kd):* Modifying the controller gains changes how the closed-loop matrix behaves—you can either stabilize the system or accidentally make it diverge if the gains cancel out the damping/stiffness. (Reference for further questions: https://maplesystems.com/pid-proportional-integral-derivative-gains/?srsltid=AY6E9604NXS-X497-8pnHMhs-b2FhTGMS2K_SSETnZg4OzTn0yASDRkp)
+* *Spring stiffness (k):* Setting k to a negative number makes the spring push the mass away instead of pulling it back, which makes the system unstable. (From AP Physics 1 & [Science Direct Spring Constant Guide](https://www.sciencedirect.com/topics/computer-science/spring-constant), we need the spring constant to be positive so Hooke's law, F = -kx, will exert a force in the opposite direction to displacement.)
+* *Gains (Kp, Kd):* Modifying the controller gains changes how the closed-loop matrix behaves—you can either stabilize the system or accidentally make it diverge if the gains cancel out the damping/stiffness. (Reference for further questions: [Maple Systems PID Guide](https://maplesystems.com/pid-proportional-integral-derivative-gains/))
 
 ## How to run
 
