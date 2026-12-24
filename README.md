@@ -11,12 +11,12 @@ The triple goals of this project were to: (1) understand closed-loop principles 
 
 * **spring_mass_damper_open_loop.py**: Simulates a basic spring-mass-damper system over 40 seconds using state-space matrices and Euler integration, to reflect how a physical system will move on its own without a  controller.
 
-<img width="1238" height="534" alt="image" src="https://github.com/user-attachments/assets/124db384-5b98-4cce-bb22-734dc3632e43" />
+<img width="1298" height="423" alt="image" src="https://github.com/user-attachments/assets/6f84e3d6-c9fc-4d41-bcbd-2d8d3b5449af" />
 
 
 * **spring_mass_damper_closed_loop.py**: Addition of a PD controller (it uses $K_p$ and $K_d$ gains) to the spring-mass-damper system allows active control of its position and velocity.
 
-<img width="358" height="259" alt="image" src="https://github.com/user-attachments/assets/4003f3bf-b198-49cb-a2e1-603c5da19685" />
+<img width="1243" height="418" alt="image" src="https://github.com/user-attachments/assets/6577ef98-c308-4c2f-95d8-cde301e2f317" />
 
 
 ## Notes from playing w/ different parameters
