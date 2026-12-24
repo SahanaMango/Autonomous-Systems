@@ -16,6 +16,9 @@ The triple goals of this project were to: (1) understand closed-loop principles 
 
 * **spring_mass_damper_closed_loop.py**: Addition of a PD controller (it uses $K_p$ and $K_d$ gains) to the spring-mass-damper system allows active control of its position and velocity.
 
+<img width="1238" height="534" alt="image" src="https://github.com/user-attachments/assets/124db384-5b98-4cce-bb22-734dc3632e43" />
+
+
 ## Notes from playing w/ different parameters
 
 * *Time step (dt):* If dt is set too high, we are assuming that the rates of change stay constant for longer than they actually do, causing the curve to become oddly jagged. Keeping it at `0.001` seems to work best.
