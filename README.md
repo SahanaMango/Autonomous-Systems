@@ -1,6 +1,6 @@
 # Autonomous Systems Foundations
 
-Python scripts I wrote in Spyder covering investigated basics of estimation, dynamics, and control for autonomous systems. 
+Python scripts I wrote in Spyder investigating the basics of estimation, dynamics, and control for autonomous systems. 
 The triple goals of this project were to: (1) understand closed-loop principles & how PID algorithms work by constructing & visualizing one of their prominent applications, (2) reinforce calculus + physics knowledge from classes, and (3) practice modeling via Spyder & interpreting graphical outputs. 
 
 ## What's contained in this repo...
