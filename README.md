@@ -6,6 +6,9 @@ The triple goals of this project were to: (1) understand closed-loop principles 
 ## What's contained in this repo...
 
 * **linear_least_squares.py**: Regression!! Fits a quadratic curve to a few data points using the normal equation. Aka: how robots take sensor data (which may include some inaccuracies) & interpret it as a specific mathematical function whose path can now be predicted.
+
+<img width="358" height="259" alt="image" src="https://github.com/user-attachments/assets/61659e9b-5cd0-42a2-a2ee-eabbda33de9d" />
+
 * **spring_mass_damper_open_loop.py**: Simulates a basic spring-mass-damper system over 40 seconds using state-space matrices and Euler integration, to reflect how a physical system will move on its own without a  controller.
 * **spring_mass_damper_closed_loop.py**: Addition of a PD controller (it uses $K_p$ and $K_d$ gains) to the spring-mass-damper system allows active control of its position and velocity.
 
